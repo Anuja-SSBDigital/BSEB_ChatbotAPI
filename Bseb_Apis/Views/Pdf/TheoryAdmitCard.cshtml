@@ -1,0 +1,172 @@
+﻿@model List<Bseb_Apis.Models.AdmitCardViewModel>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Theory Admit Certificate</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@100..900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans Devanagari','Mangal','Arial',sans-serif;
+            color: black;
+        }
+
+        .container {
+            padding: 30px;
+            margin-top: 20px;
+            page-break-after: always;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            vertical-align: top;
+        }
+
+        .photo-box {
+            border: 1px solid black;
+            padding: 5px;
+            display: inline-block;
+        }
+
+    </style>
+</head>
+<body>
+
+@foreach (var item in Model)
+{
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="row mb-2">
+        <div class="col-3">
+            <img src="/assets/img/bsebimage.jpg" style="max-width:130px;" />
+        </div>
+
+        <div class="col-6 text-center" style="font-size:16px;">
+            <strong>बिहार विद्यालय परीक्षा समिति</strong><br />
+            <strong>BIHAR SCHOOL EXAMINATION BOARD</strong><br />
+            <strong>सैद्धान्तिक परीक्षा का प्रवेश-पत्र</strong><br />
+            <strong>Admit Card For Theory Examination</strong>
+        </div>
+
+        <div class="col-3 text-end">
+            <strong>FACULTY:</strong> @item.Student.ExamType
+        </div>
+    </div>
+
+    <!-- MAIN INFO + PHOTO COLUMN (EXACT) -->
+    <table>
+        <tr>
+            <!-- LEFT : 85% DETAILS -->
+            <td style="width:85%; padding-right:10px;">
+                <table style="font-size:16px; font-weight:600; line-height:2;">
+                    <colgroup>
+                        <col style="width:25%" />
+                        <col style="width:25%" />
+                        <col style="width:25%" />
+                        <col style="width:25%" />
+                    </colgroup>
+
+                    <tr>
+                        <td>BSEB UNIQUE Id:</td>
+                        <td colspan="3">@item.Student.RegistrationNumber</td>
+                    </tr>
+
+                    <tr>
+                        <td>परीक्षार्थी का नाम:</td>
+                        <td>@item.Student.StudentName</td>
+                        <td>माता का नाम:</td>
+                        <td>@item.Student.MotherName</td>
+                    </tr>
+
+                    <tr>
+                        <td>पिता का नाम:</td>
+                        <td>@item.Student.FatherName</td>
+                        <td>जन्म तिथि:</td>
+                        <td>@item.Student.DateOfBirth</td>
+                    </tr>
+
+                    <tr>
+                        <td>रौल कोड:</td>
+                        <td>@item.Student.Rollcode</td>
+                        <td>रौल क्रमांक:</td>
+                        <td>@item.Student.RollNumber</td>
+                    </tr>
+
+                    <tr>
+                        <td>परीक्षा केंद्र:</td>
+                        <td colspan="3">
+                            @item.Student.ExamCenterName (@item.Student.ExamCenterCode)
+                        </td>
+                    </tr>
+                </table>
+            </td>
+
+            <!-- RIGHT : 15% PHOTO + SIGN (EXACT) -->
+            <td style="width:15%; text-align:center;">
+
+                <!-- PHOTO -->
+                        <div class="photo-box">
+                            <img src="@item.Student.StudentPhotoPath"
+                                 style="width:100%; max-width:160px; height:auto;" />
+                        </div>
+
+
+                <!-- SIGNATURE -->
+                <div style="margin-top:10px;">
+                    <img src="@item.Student.StudentSignaturePath"
+                         style="width:100%; max-width:180px; height:auto;" />
+                </div>
+
+            </td>
+        </tr>
+    </table>
+
+    <!-- SUBJECT TABLE (UNCHANGED STRUCTURE) -->
+    <table class="table table-bordered text-center mt-3" style="font-size:16px;">
+        <thead>
+            <tr>
+                <th>विषय कोड</th>
+                <th>विषय का नाम</th>
+                <th>परीक्षा तिथि</th>
+                <th>पाली</th>
+                <th>समय</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in item.Subjects)
+            {
+                <tr>
+                    <td>@s.SubjectCode</td>
+                    <td>@s.SubjectName</td>
+                    <td>@s.ExamDate</td>
+                    <td>@s.ExamShift</td>
+                    <td>@s.ExamTime</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- COE SIGN -->
+    <div class="text-end mt-4">
+        <img src="/assets/img/COE sign.png" style="width:11%;" /><br />
+        <strong>परीक्षा नियंत्रक (उ0मा)</strong>
+    </div>
+            <!-- INSTRUCTIONS HEADING (EXACT SPACE & ALIGNMENT) -->
+            <div style="margin-top:20px;">
+                <h6 class="text-center mb-3">
+                    <u>परीक्षार्थी के लिए आवश्यक निदेश</u>
+                </h6>
+            </div>
+
+</div>
+}
+</body>
+</html>

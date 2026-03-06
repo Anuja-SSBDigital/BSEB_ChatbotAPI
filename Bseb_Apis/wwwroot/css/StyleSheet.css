@@ -1,0 +1,88 @@
+﻿
+
+body {
+    background: #f0f0f0;
+}
+
+/* MAIN A4 PAGE */
+.a4-page {
+    width: 794px;
+    height: 1123px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border: 1px solid #000;
+    position: relative;
+}
+
+/* This makes print EXACT like PDF */
+@media print {
+    body {
+        background: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    .a4-page {
+        width: 794px !important;
+        height: 1123px !important;
+        padding: 25px !important;
+        border: 1px solid #000;
+        page-break-after: always;
+    }
+}
+
+.photo {
+    width: 110px;
+    height: 140px;
+    border: 0px solid #000;
+    object-fit: cover;
+}
+
+.sign {
+    width: 110px;
+    height: 25px;
+    border: none;
+    object-fit: cover;
+}
+
+.table-border td,
+.table-border th {
+    border: 1px solid #000 !important;
+}
+
+.details-row {
+    margin-bottom: 2px;
+}
+
+/* Set all text to 12pt */
+body,
+.a4-page {
+    font-size: 11pt;
+}
+
+/* Set <ol> to 11pt */
+ol,
+ol li {
+    font-size: 10pt !important;
+    line-height: 1.1;
+}
+
+/* Ensure table text also becomes 12pt */
+.table-border td,
+.table-border th {
+    font-size: 12pt !important;
+}
+
+/* Header text remains visually balanced */
+h5,
+h6 {
+    font-size: 12pt;
+}
+
+hr {
+    margin-top: 0 !important;
+    margin-bottom: 1 !important;
+}
+
+
